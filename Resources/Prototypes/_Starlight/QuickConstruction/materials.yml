@@ -122,12 +122,19 @@
 
 - type: quickConstructionCategory
   id: Wood
-  constructionEntries:
-    - MakeshiftMortarAndPestle
   categoryEntries:
+    - WoodTools
     - WoodFurniture
     - WoodStructures
     - WoodYardAndFire
+
+- type: quickConstructionCategory
+  id: WoodTools
+  name: quickconstruction-category-wood-tools
+  icon: { sprite: _Starlight/Objects/Specific/Chemistry/woodencup.rsi, state: woodencup }
+  constructionEntries:
+    - MakeshiftMortarAndPestle
+    - WoodenCup
 
 - type: quickConstructionCategory
   id: WoodFurniture

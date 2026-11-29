@@ -14,6 +14,7 @@ quickconstruction-category-steel-comfy-chairs = comfy chairs
 quickconstruction-category-steel-sofas = sofas
 
 quickconstruction-category-wood-furniture-storage = furniture & storage
+quickconstruction-category-wood-tools = tools & utensils
 quickconstruction-category-wood-seating = seating
 quickconstruction-category-wood-pews = pews
 quickconstruction-category-wood-shelving = shelves & displays

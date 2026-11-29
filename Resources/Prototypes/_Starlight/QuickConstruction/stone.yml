@@ -2,3 +2,10 @@
   id: Stone
   constructionEntries:
     - Biface
+    - Bloomery
+
+- type: quickConstructionCategory
+  id: StoneBiface
+  constructionEntries:
+    - PickaxeStone
+    - SpearStone
