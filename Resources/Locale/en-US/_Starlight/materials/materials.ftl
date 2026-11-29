@@ -18,3 +18,4 @@ materials-salvage-ticket = ticket
 materials-crushed-phosphorus = red phosphorus
 materials-steelmix-powder = steelmix powder
 materials-quartzmix-powder = quartzmix powder
+materials-chitin = chitinous wax

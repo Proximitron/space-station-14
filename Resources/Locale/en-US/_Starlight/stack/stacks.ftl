@@ -167,3 +167,8 @@ stack-quartzmix-powder = {$amount ->
     [1] quartzmix powder
     *[other] quartzmix powder
 }
+
+stack-chitin = {$amount ->
+    [1] glob of chitinous wax
+    *[other] globs of chitinous wax
+}
