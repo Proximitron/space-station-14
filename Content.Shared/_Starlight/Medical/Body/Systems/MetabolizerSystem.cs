@@ -4,6 +4,7 @@ using Content.Shared._Starlight.Medical.Body.Components;
 using Content.Shared._Starlight.Medical.Body.Events;
 using Content.Shared._Starlight.Medical.Body.Prototypes;
 using Content.Shared._Starlight.Railroading.Events;
+using Content.Shared.Body.Components;
 using Content.Shared.Body.Organ;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
@@ -40,6 +41,7 @@ public sealed partial class MetabolizerSystem : EntitySystem
 
     private readonly List<ReagentQuantity> _reagentBuffer = new();
     private readonly List<ReagentId> _excludedBuffer = new();
+    private readonly HashSet<EntityUid> _metabolismTickPatients = new();
 
     public override void Initialize()
     {
@@ -69,6 +71,7 @@ public sealed partial class MetabolizerSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        _metabolismTickPatients.Clear();
         var query = EntityQueryEnumerator<MetabolizerComponent>();
 
         while (query.MoveNext(out var uid, out var comp))
@@ -79,7 +82,21 @@ public sealed partial class MetabolizerSystem : EntitySystem
 
             comp.NextUpdate += comp.AdjustedUpdateInterval;
             TryMetabolize((uid, comp));
+
+            var patient = uid;
+            if (TryComp<OrganComponent>(uid, out var organ) && organ.Body is { } body)
+                patient = body;
+
+            if (HasComp<BloodstreamComponent>(patient))
+                _metabolismTickPatients.Add(patient);
+
             Dirty(uid, comp);
+        }
+
+        foreach (var patient in _metabolismTickPatients)
+        {
+            var ev = new AfterMetabolizerTickEvent();
+            RaiseLocalEvent(patient, ref ev);
         }
     }
 

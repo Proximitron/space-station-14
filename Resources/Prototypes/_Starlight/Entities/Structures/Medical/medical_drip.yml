@@ -1,0 +1,94 @@
+- type: entity
+  id: StarlightMedicalDripBag
+  parent: BaseItem
+  name: intravenous bag
+  description: A sealed bag for administering a solution through the bloodstream.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Medical/iv_bag.rsi
+    layers:
+    - state: base
+    - state: fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+    - state: label
+  - type: Item
+    size: Small
+  - type: Solution
+    id: medical-drip-bag
+    solution:
+      maxVol: 100
+  - type: FitsInDispenser
+    solution: medical-drip-bag
+  - type: RefillableSolution
+    solution: medical-drip-bag
+  - type: DrainableSolution
+    solution: medical-drip-bag
+  - type: InjectableSolution
+    solution: medical-drip-bag
+  - type: ExaminableSolution
+    solution: medical-drip-bag
+    exactVolume: true
+  - type: SolutionItemStatus
+    solution: medical-drip-bag
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    solutionName: medical-drip-bag
+    maxFillLevels: 4
+    fillBaseName: fill-
+
+- type: entity
+  id: StarlightMedicalDrip
+  parent: BaseStructureDynamic
+  name: medical drip
+  description: A portable stand that maintains a reagent mixture in a nearby patient's bloodstream.
+  components:
+  - type: Sprite
+    sprite: _Starlight/Medical/iv_stand.rsi
+    noRot: true
+    layers:
+    - state: base
+    - state: bag
+      map: ["enum.MedicalDripVisualLayers.Bag"]
+      visible: false
+    - state: fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+    - state: hooked
+      map: ["enum.MedicalDripVisualLayers.Hooked"]
+      visible: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.05"
+        density: 190
+        mask:
+        - TableMask
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.MedicalDripVisuals.BagPresent:
+        enum.MedicalDripVisualLayers.Bag:
+          True: { visible: True }
+          False: { visible: False }
+      enum.MedicalDripVisuals.Connected:
+        enum.MedicalDripVisualLayers.Hooked:
+          True: { visible: True }
+          False: { visible: False }
+  - type: SolutionContainerVisuals
+    maxFillLevels: 3
+    fillBaseName: fill-
+  - type: MedicalDrip
+  - type: ItemSlots
+    slots:
+      medical-drip-container:
+        name: item-slot-medical-drip-container
+        startingItem: StarlightMedicalDripBag
+        whitelist:
+          components:
+          - FitsInDispenser
+  - type: ContainerContainer
+    containers:
+      medical-drip-container: !type:ContainerSlot
