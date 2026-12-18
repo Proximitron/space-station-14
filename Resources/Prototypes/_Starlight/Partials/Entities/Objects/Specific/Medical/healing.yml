@@ -5,6 +5,9 @@
     damageContainers:
     - Hybrid
     modifyBloodLevel: 30
+  - type: HealingPackSolutionRefill
+    reagent: Blood
+    amount: 15
 
 - type: !PartialOnly entity
   id: Gauze
